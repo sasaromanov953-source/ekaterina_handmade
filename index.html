@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekaterina Handmade — авторские украшения ручной работы, Москва</title>
+<meta name="description" content="Авторские украшения ручной работы: чокеры, колье, браслеты, серьги из натурального жемчуга и камней. Москва, доставка Почтой России.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0c0b; --ink-2:#171513; --ink-3:#24211e;
+  --paper:#f6f2ec; --ivory:#ece5db; --line:#d9d0c4;
+  --text:#1c1a18; --muted:#6f6860; --muted-d:#a39b91;
+  --silver:#c9c6c0; --garnet:#7b1e24; --garnet-2:#9a2a31;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --sans:"Manrope", system-ui, sans-serif;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:400;color:var(--text);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
+.h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-.01em}
+.h2 em{font-style:italic}
+.btn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 26px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.04em;transition:.25s}
+.btn svg{width:16px;height:16px}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-light:hover{background:#fff}
+.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--garnet)}
+.btn-line{border:1px solid var(--text)}
+.btn-line:hover{background:var(--text);color:var(--paper)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(13,12,11,.92);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.06)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;color:#fff}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.14em;text-transform:uppercase;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.42em;color:var(--muted-d);margin-top:5px}
+.nav{display:flex;gap:34px;font-size:13px;color:rgba(255,255,255,.75)}
+.nav a:hover{color:#fff}
+.hdr-cta{display:flex;align-items:center;gap:10px;font-size:13px}
+.hdr-cta .btn{height:40px;padding:0 18px}
+.burger{display:none;width:40px;height:40px;border:1px solid rgba(255,255,255,.3);border-radius:50%;align-items:center;justify-content:center}
+.burger span{width:14px;height:1px;background:#fff;position:relative}
+.burger span:before,.burger span:after{content:"";position:absolute;left:0;width:14px;height:1px;background:#fff}
+.burger span:before{top:-5px}.burger span:after{top:5px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--ink);color:#fff;overflow:hidden;display:flex;flex-direction:column}
+.hero-bg{position:absolute;inset:0;background:url(img/hero-pearls.jpg) 70% 50%/cover no-repeat;transform:scale(1.04);animation:heroZoom 14s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,12,11,.92) 0%,rgba(13,12,11,.55) 42%,rgba(13,12,11,0) 70%),linear-gradient(0deg,rgba(13,12,11,.9) 0%,rgba(13,12,11,0) 35%)}
+.hero-in{width:100%;position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
+.hero .eyebrow{color:var(--muted-d);margin-bottom:26px}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,7vw,104px);line-height:.95;letter-spacing:-.015em;max-width:760px}
+.hero h1 em{font-style:italic;color:#e9e2d8}
+.hero p.lead{max-width:440px;margin:30px 0 40px;color:rgba(255,255,255,.72);font-size:15px;font-weight:300}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-side{position:absolute;right:32px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:11px;letter-spacing:.2em;color:var(--muted-d)}
+.hero-side i{width:1px;height:90px;background:linear-gradient(var(--muted-d),transparent)}
+.hero>.wrap{width:100%;position:relative;z-index:2}
+.features{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:14px;padding:48px 0 40px}
+.feat{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(8px)}
+.feat .ic{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.feat .ic svg{width:40px;height:40px}
+.feat b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.15}
+.feat span{font-size:12px;color:var(--muted-d)}
+.feat.accent{background:var(--garnet);border-color:transparent}
+.feat.accent span{color:rgba(255,255,255,.75)}
+
+/* manifesto / wordmark */
+.manifesto{padding:120px 0 100px;text-align:center;overflow:hidden}
+.wordmark{font-family:var(--serif);font-weight:300;color:var(--garnet);font-size:clamp(40px,15.5vw,250px);line-height:.8;letter-spacing:-.02em;display:flex;justify-content:center;align-items:center;gap:.04em;white-space:nowrap}
+.wordmark .gem{display:inline-block;width:.62em;height:.86em;border-radius:999px;overflow:hidden;position:relative;top:.02em;flex:none}
+.wordmark .gem img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.manifesto .row{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:start;gap:40px;margin-top:56px;text-align:left}
+.manifesto .row small{font-size:13px;color:var(--muted);line-height:1.5}
+.quote{font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.2;font-weight:300;text-align:center}
+.quote:before{content:"\201C";display:block;font-size:90px;line-height:.6;color:var(--garnet);margin-bottom:10px}
+.quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+.manifesto .row .btn{justify-self:end}
+
+/* categories */
+.cats{padding:0 0 110px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:56px}
+.sec-head .eyebrow{color:var(--muted);margin-bottom:18px}
+.sec-head .line{flex:1;height:1px;background:var(--line);margin-bottom:18px}
+.cat-row{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:16px;font-size:14px;color:var(--muted);transition:.3s}
+.cat .disc{width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0%,var(--ivory) 70%);border:1px solid var(--line);display:grid;place-items:center;transition:.35s}
+.cat .disc svg{width:76%;height:76%}
+.cat:hover{color:var(--text)}
+.cat:hover .disc{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(60,30,20,.35)}
+
+/* catalog */
+.catalog{background:var(--ivory);padding:110px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.chip{height:38px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--muted);background:var(--paper);transition:.2s}
+.chip:hover{color:var(--text);border-color:var(--text)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 22px}
+.card{display:flex;flex-direction:column}
+.card .pic{position:relative;aspect-ratio:4/5;border-radius:6px;background:radial-gradient(ellipse at 50% 35%,#fff 0%,#f3ede5 55%,#e6ddd1 100%);overflow:hidden;display:grid;place-items:center}
+.card .pic svg{width:86%;height:86%;transition:transform .5s}
+.card:hover .pic svg{transform:scale(1.05) rotate(-1.5deg)}
+.card .tag{position:absolute;top:12px;left:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,255,255,.8);padding:5px 10px;border-radius:999px;color:var(--muted)}
+.card .ig{position:absolute;right:12px;bottom:12px;font-size:11px;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--paper);opacity:0;transform:translateY(6px);transition:.25s}
+.card:hover .ig{opacity:1;transform:none}
+.card h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--garnet);font-weight:600;margin:16px 0 4px}
+.card .mat{font-size:13px;color:var(--muted);line-height:1.45;flex:1}
+.card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.card .price{font-size:15px;font-weight:500}
+.card .price.req{font-size:13px;color:var(--muted);font-weight:400}
+.card .order{font-size:12px;border-bottom:1px solid currentColor;padding-bottom:1px}
+.card .order:hover{color:var(--garnet)}
+.note{margin-top:48px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:28px}
+
+/* featured */
+.featured{position:relative;background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.featured .ph{position:relative;overflow:hidden}
+.featured .ph img{width:100%;height:100%;object-fit:cover}
+.featured .tx{padding:90px 70px;display:flex;flex-direction:column;justify-content:center}
+.featured .eyebrow{color:var(--muted-d);margin-bottom:24px}
+.featured .h2{font-size:clamp(46px,5.6vw,84px)}
+.featured p{color:rgba(255,255,255,.7);max-width:440px;margin:26px 0 34px;font-weight:300}
+.featured blockquote{border-left:1px solid var(--garnet-2);padding:4px 0 4px 22px;margin-bottom:38px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.35;color:#eee6dc;max-width:440px}
+.featured blockquote span{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-d);margin-top:10px}
+.featured .btn{align-self:flex-start}
+
+/* works */
+.works{background:var(--ink);color:#fff;padding:110px 0 120px;border-top:1px solid rgba(255,255,255,.06)}
+.works .sec-head .eyebrow{color:var(--muted-d)}
+.works .sec-head .line{background:rgba(255,255,255,.14)}
+.gal{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:300px 300px;gap:14px}
+.gal figure{position:relative;border-radius:10px;overflow:hidden;background:var(--ink-3)}
+.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:13px;color:rgba(255,255,255,.85)}
+.gal figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:#fff}
+.gal .g1{grid-row:1/3}
+.gal .g4{grid-column:2/4}
+.gal .g4 img{object-position:60% 50%}
+.gal .more{display:flex;flex-direction:column;justify-content:space-between;padding:26px;background:var(--garnet);border-radius:10px}
+.ig-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.ig-strip a{font-size:12px;color:var(--muted-d);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;transition:.2s}
+.ig-strip a:hover{color:#fff;border-color:#fff}
+
+/* reviews: the necklace */
+.reviews{padding:120px 0 110px;background:var(--paper);overflow:hidden}
+.reviews .sub{max-width:520px;color:var(--muted);margin-top:18px}
+.necklace{position:relative;margin:30px auto 0;max-width:1120px}
+.necklace svg{width:100%;height:auto;overflow:visible}
+.bead{cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.bead:hover{transform:scale(1.12)}
+.bead.on{transform:scale(1.32)}
+.bead .halo{opacity:0;transition:.35s}
+.bead.on .halo{opacity:1}
+.rv{position:relative;max-width:720px;margin:-40px auto 0;text-align:center;min-height:230px}
+.rv-text{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.2vw,40px);line-height:1.2;transition:opacity .3s,transform .3s}
+.rv-text.fade{opacity:0;transform:translateY(8px)}
+.rv-meta{margin-top:22px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.rv-meta b{color:var(--garnet);font-weight:600}
+.rv-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px;font-size:13px;color:var(--muted)}
+.circ{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
+.circ:hover{border-color:var(--text);color:var(--text)}
+.circ svg{width:16px;height:16px}
+.hint{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.08em;margin-top:6px}
+
+/* about */
+.about{background:var(--ivory);padding:110px 0}
+.about-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.about .ph{border-radius:999px 999px 10px 10px;overflow:hidden;aspect-ratio:4/5}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.about .eyebrow{color:var(--muted);margin-bottom:18px}
+.about p{color:var(--muted);margin-top:22px;max-width:540px}
+.stones{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.stone{display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.stone i{width:18px;height:18px;border-radius:50%;box-shadow:inset -3px -3px 6px rgba(0,0,0,.25),inset 2px 2px 4px rgba(255,255,255,.6)}
+.stats{display:flex;gap:56px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:54px;line-height:1}
+.stats span{font-size:12px;color:var(--muted)}
+
+/* order */
+.order-s{padding:110px 0;background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{padding:30px 26px 34px;border-top:1px solid var(--text)}
+.step .n{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--garnet);line-height:1}
+.step h4{font-family:var(--serif);font-weight:400;font-size:26px;margin:18px 0 10px;line-height:1.1}
+.step p{font-size:14px;color:var(--muted)}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;padding:110px 0 40px;position:relative;overflow:hidden}
+.contact .big{font-family:var(--serif);font-weight:300;font-size:clamp(54px,9vw,140px);line-height:.9;letter-spacing:-.02em}
+.contact .big em{font-style:italic;color:#e9e2d8}
+.contact .grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end}
+.ways{display:flex;flex-direction:column;gap:10px}
+.way{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border:1px solid rgba(255,255,255,.12);border-radius:16px;transition:.25s}
+.way:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.3)}
+.way small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-d)}
+.way b{font-family:var(--serif);font-weight:400;font-size:26px}
+.way.wa{background:var(--garnet);border-color:var(--garnet)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:100px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:var(--muted-d)}
+
+/* reveal */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rev.in{opacity:1;transform:none}
+
+/* mobile menu */
+.mnav{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:40px;gap:22px;font-family:var(--serif);font-size:40px;transform:translateY(-100%);transition:transform .45s}
+.mnav.open{transform:none}
+.mnav .x{position:absolute;top:22px;right:24px;font-family:var(--sans);font-size:30px}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .features{grid-template-columns:1fr 1fr}.feat.accent{grid-column:1/3}
+  .cat-row{grid-template-columns:repeat(3,1fr);gap:30px 20px}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .nav,.hdr-cta .btn{display:none}.burger{display:flex}
+  .hero-side{display:none}
+  .hero:after{background:linear-gradient(0deg,rgba(13,12,11,.96) 10%,rgba(13,12,11,.5) 60%,rgba(13,12,11,.2) 100%)}
+  .hero-bg{background-position:78% 40%}
+  .hero-in{justify-content:flex-end;padding-top:180px}
+  .features{grid-template-columns:1fr;padding-top:36px}.feat.accent{grid-column:auto}
+  .manifesto{padding:80px 0 70px}
+  .manifesto .row{grid-template-columns:1fr;text-align:center;gap:26px}.manifesto .row .btn{justify-self:center}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:40px}.sec-head .line{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:30px 14px}
+  .featured{grid-template-columns:1fr}.featured .ph{height:420px}.featured .tx{padding:60px 20px}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gal figure{height:260px}.gal .g1{grid-row:auto;grid-column:1/3;height:360px}.gal .g4{grid-column:1/3}
+  .gal .more{grid-column:1/3}
+  .about-in{grid-template-columns:1fr;gap:44px}.about .ph{max-width:420px}
+  .stats{gap:30px}
+  .steps{grid-template-columns:1fr}
+  .contact .grid2{grid-template-columns:1fr}
+  .catalog,.works,.reviews,.about,.order-s{padding:80px 0}
+  .rv{margin-top:-10px}
+}
+@media (max-width:480px){.cat-row{grid-template-columns:repeat(2,1fr)}.stats b{font-size:42px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- shared bead gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="beadDefs"></defs></svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo">Ekaterina<small>handmade · Москва</small></a>
+    <nav class="nav">
+      <a href="#catalog">Ассортимент</a>
+      <a href="#works">Работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#about">О мастере</a>
+      <a href="#order">Как заказать</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn btn-ghost" href="https://wa.me/79851788787" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <button class="x" id="mclose" aria-label="Закрыть">×</button>
+  <a href="#catalog">Ассортимент</a><a href="#works">Работы</a><a href="#reviews">Отзывы</a><a href="#about">О мастере</a><a href="#contact">Контакты</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Серьги с барочным жемчугом на чёрном бархате"></div>
+  <div class="hero-in wrap">
+    <div class="eyebrow">Авторские украшения ручной работы · Москва</div>
+    <h1>Украшения, которые <em>становятся частью&nbsp;вас</em></h1>
+    <p class="lead">Бижутерия ювелирного качества для перфекционистов. Натуральный жемчуг, шпинель, гранат, малахит — каждое изделие собрано вручную.</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn btn-light">Смотреть ассортимент <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      <a href="https://wa.me/79851788787" target="_blank" rel="noopener" class="btn btn-ghost">Заказать своё</a>
+    </div>
+  </div>
+  <div class="hero-side"><span>01</span><i></i><span>2017</span></div>
+  <div class="wrap">
+    <div class="features">
+      <div class="feat"><div class="ic" data-icon="pearl"></div><div><b>Натуральные камни<br>и жемчуг</b><span>Шпинель, гранат, малахит, Majorica</span></div></div>
+      <div class="feat"><div class="ic" data-icon="bracelet"></div><div><b>Браслеты<br>со смыслом</b><span>Подбор камней по дате рождения</span></div></div>
+      <a class="feat accent" href="#featured"><div class="ic" data-icon="loop"></div><div><b>Новая жизнь старым бусам</b><span>Переделаю ваше украшение в новое →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="wordmark rev" aria-label="Ekaterina">EKATER<span class="gem"><img src="img/quartz-bracelet.jpg" alt=""></span>NA</div>
+  <div class="wrap">
+    <div class="row rev">
+      <small>Москва<br>Авторские украшения<br>ручной работы</small>
+      <p class="quote">Со мной эстетика и&nbsp;женственность.<cite>Екатерина, мастер</cite></p>
+      <a href="#catalog" class="btn btn-dark">Каталог</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div><div class="eyebrow">Что я делаю</div><h2 class="h2">Найдите <em>своё</em></h2></div>
+      <div class="line"></div>
+      <a href="#catalog" class="btn btn-line">Весь ассортимент</a>
+    </div>
+    <div class="cat-row rev" id="catRow"></div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div><div class="eyebrow">Ассортимент</div><h2 class="h2">Каждая вещь —<br><em>в единственном экземпляре</em></h2></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+    <div class="note">
+      <span>Многие изделия уже нашли хозяйку — похожее соберу на заказ. Актуальную цену и наличие уточняйте в WhatsApp.</span>
+      <a href="https://www.instagram.com/ekaterina_handmade_msk/" target="_blank" rel="noopener" class="btn btn-line">Все работы в Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured" id="featured">
+  <div class="ph"><img src="img/quartz-bracelet.jpg" alt="Двойной браслет из розового кварца, собранный из старых бус" loading="lazy"></div>
+  <div class="tx rev">
+    <div class="eyebrow">Коллекция «Новая жизнь»</div>
+    <h2 class="h2">Вторая жизнь<br><em>любимых бус</em></h2>
+    <p>Принесите старые бусы, бабушкин жемчуг или украшение, которое давно лежит в шкатулке. Я разберу его и соберу заново — браслет, чокер или колье, которые захочется носить каждый день.</p>
+    <blockquote>«Огромное спасибо Екатерине за эти чудесные браслеты. Она подарила вторую жизнь старым бусам.»<span>Отзыв клиентки</span></blockquote>
+    <a href="https://wa.me/79851788787?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D1%83%D0%BA%D1%80%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D0%B5" target="_blank" rel="noopener" class="btn btn-light">Обсудить переделку <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div><div class="eyebrow">Примеры работ</div><h2 class="h2">Сделано <em>руками</em></h2></div>
+      <div class="line"></div>
+    </div>
+    <div class="gal rev">
+      <figure class="g1"><img src="img/turtle-bracelet.jpg" alt="Браслет с черепашкой из гематита и шпинели" loading="lazy"><figcaption><b>Браслет с черепашкой</b>Тот самый, который «искала-искала и нашла только у вас»</figcaption></figure>
+      <figure class="g2"><img src="img/pearl-earrings.jpg" alt="Серьги с барочным жемчугом" loading="lazy"><figcaption><b>Барочный жемчуг</b>Серьги, у каждой жемчужины своя форма</figcaption></figure>
+      <a class="more" href="https://www.instagram.com/ekaterina_handmade_msk/" target="_blank" rel="noopener"><span class="eyebrow" style="color:rgba(255,255,255,.7)">Instagram</span><span><b style="font-family:var(--serif);font-weight:300;font-size:56px;line-height:1;display:block">300+</b>публикаций с работами →</span></a>
+      <figure class="g4"><img src="img/quartz-bracelet.jpg" alt="Двойной браслет из розового кварца" loading="lazy"><figcaption><b>Розовый кварц</b>Двойной браслет с застёжкой в фианитах</figcaption></figure>
+    </div>
+    <div class="ig-strip" id="igStrip"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head rev" style="margin-bottom:10px">
+      <div><div class="eyebrow">Отзывы</div><h2 class="h2">Нитка <em>отзывов</em></h2><p class="sub">Каждая бусина — слова клиентки. Нажмите на любую, чтобы прочитать.</p></div>
+    </div>
+  </div>
+  <div class="necklace" id="necklace"></div>
+  <div class="wrap">
+    <div class="rv" aria-live="polite">
+      <p class="rv-text" id="rvText"></p>
+      <div class="rv-meta" id="rvMeta"></div>
+      <div class="rv-nav">
+        <button class="circ" id="rvPrev" aria-label="Предыдущий отзыв"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M14 8H2M7 3L2 8l5 5"/></svg></button>
+        <span id="rvCount">01 / 13</span>
+        <button class="circ" id="rvNext" aria-label="Следующий отзыв"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-in">
+    <div class="ph rev"><img src="img/pearl-earrings.jpg" alt="Серьги с жемчугом — работа Екатерины" loading="lazy" style="object-position:45% 50%"></div>
+    <div class="rev">
+      <div class="eyebrow">О мастере</div>
+      <h2 class="h2">Екатерина —<br><em>и её камни</em></h2>
+      <p>Я собираю украшения вручную в Москве. Люблю, когда вещь выглядит как ювелирная, а носится легко и каждый день: чокеры из шпинели, жемчуг с золотыми замками, браслеты из натуральных камней.</p>
+      <p>Подбираю камни под человека — по характеру, образу или дате рождения. Делаю именные украшения с буквами, украшения-трансформеры и переделываю старые бусы в новые вещи.</p>
+      <div class="stones" id="stones"></div>
+      <div class="stats">
+        <div><b>2017</b><span>первые работы в Instagram</span></div>
+        <div><b>300+</b><span>публикаций с украшениями</span></div>
+        <div><b>15+</b><span>видов камней</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order-s" id="order">
+  <div class="wrap">
+    <div class="sec-head rev"><div><div class="eyebrow">Как заказать</div><h2 class="h2">Четыре <em>шага</em></h2></div><div class="line"></div></div>
+    <div class="steps rev">
+      <div class="step"><div class="n">01</div><h4>Выберите или опишите</h4><p>Украшение из каталога, фото из Instagram или просто идея: «чокер под чёрное платье».</p></div>
+      <div class="step"><div class="n">02</div><h4>Напишите мне</h4><p>В WhatsApp, Директ или Telegram — как удобнее.</p></div>
+      <div class="step"><div class="n">03</div><h4>Подберём камни</h4><p>Обсудим материалы, длину, застёжку и размер. Для браслетов со смыслом — дату рождения.</p></div>
+      <div class="step"><div class="n">04</div><h4>Доставка</h4><p>По Москве или Почтой России в любой город.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="grid2">
+      <h2 class="big rev">Соберём<br><em>ваше украшение?</em></h2>
+      <div class="ways rev">
+        <a class="way wa" href="https://wa.me/79851788787" target="_blank" rel="noopener"><div><small>WhatsApp</small><b>+7 985 178-87-87</b></div><span>→</span></a>
+        <a class="way" href="https://www.instagram.com/ekaterina_handmade_msk/" target="_blank" rel="noopener"><div><small>Instagram</small><b>@ekaterina_handmade_msk</b></div><span>→</span></a>
+      </div>
+    </div>
+    <div class="foot"><span>© Ekaterina Handmade, Москва</span><span>Авторские украшения ручной работы</span></div>
+  </div>
+</section>
+
+<script>
+/* ---------- materials ---------- */
+const M={
+  spinel:{n:'шпинель',c:['#5a5a62','#16161a','#000']},
+  pearl:{n:'жемчуг',c:['#ffffff','#ece5da','#b9ad9c']},
+  nacre:{n:'перламутр',c:['#fffaf3','#e6dce6','#a9a3b6']},
+  garnet:{n:'гранат',c:['#d0505c','#7b1622','#3a050c']},
+  malachite:{n:'малахит',c:['#5fb08a','#1f6447','#0b2e1f']},
+  quartz:{n:'розовый кварц',c:['#fff0ec','#e7c3bd','#b8918c']},
+  lapis:{n:'лазурит',c:['#4f74c4','#223f86','#0e1c44']},
+  tourmaline:{n:'турмалин',c:['#d06a8c','#6f8a4c','#2c3a22']},
+  hematite:{n:'гематит',c:['#e5e6ea','#6a6c73','#24252a']},
+  citrine:{n:'цитрин',c:['#ffe3a0','#d9a23a','#8a5a10']},
+  apatite:{n:'апатит',c:['#9be3ea','#2f9aa8','#0e4a52']},
+  coral:{n:'коралл',c:['#f07a62','#b9301d','#5c1309']},
+  schorl:{n:'шерл',c:['#4a4a4a','#111','#000']},
+  zircon:{n:'фианиты',c:['#ffffff','#e9eef6','#9aa6b8']},
+  gold:{n:'позолота',c:['#fff1c4','#cfa452','#7a5517']},
+  silver:{n:'серебристая фурнитура',c:['#ffffff','#c8c8cc','#6b6b72']},
+};
+const defs=document.getElementById('beadDefs');
+defs.innerHTML=Object.entries(M).map(([k,m])=>`<radialGradient id="g-${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${m.c[0]}"/><stop offset=".55" stop-color="${m.c[1]}"/><stop offset="1" stop-color="${m.c[2]}"/></radialGradient>`).join('')+
+`<radialGradient id="g-halo"><stop offset="0" stop-color="#7b1e24" stop-opacity=".22"/><stop offset="1" stop-color="#7b1e24" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3a2416" flood-opacity=".28"/></filter>`;
+
+const bead=(x,y,r,mat)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#g-${mat})"/><circle cx="${(x-r*.33).toFixed(1)}" cy="${(y-r*.38).toFixed(1)}" r="${(r*.22).toFixed(1)}" fill="#fff" opacity=".55"/>`;
+const pick=(pat,i)=>pat[i%pat.length];
+
+/* procedural jewelry drawings */
+function draw(type,pat,opt={}){
+  let s='',W=200,H=250;
+  const thread=(d)=>`<path d="${d}" fill="none" stroke="#9a9087" stroke-width=".8"/>`;
+  if(type==='choker'||type==='necklace'){
+    const cx=100,cy=type==='choker'?62:48,rx=type==='choker'?70:74,ry=type==='choker'?95:150,n=type==='choker'?30:42,r=opt.r||(type==='choker'?5.4:5);
+    s+=thread(`M${cx-rx} ${cy} A${rx} ${ry} 0 0 0 ${cx+rx} ${cy}`);
+    for(let i=0;i<=n;i++){const t=Math.PI*(i/n);const x=cx-rx*Math.cos(t),y=cy+ry*Math.sin(t)*.62;s+=bead(x,y,(opt.big&&i===n/2)?r*1.8:r,pick(pat,i));}
+    const by=cy+ry*.62;
+    if(opt.pendant==='cross'){s+=`<g transform="translate(100 ${by+10})" fill="url(#g-${opt.pm||'gold'})"><rect x="-3" y="0" width="6" height="26" rx="1.5"/><rect x="-10" y="6" width="20" height="6" rx="1.5"/></g>`}
+    if(opt.pendant==='drop'){s+=`<line x1="100" y1="${by}" x2="100" y2="${by+12}" stroke="#b9a37a"/>${bead(100,by+26,13,opt.pm||'pearl')}`}
+    if(opt.pendant==='bear'){s+=`<g transform="translate(100 ${by+22})"><circle r="11" fill="url(#g-${opt.pm||'gold'})"/><circle cx="-9" cy="-9" r="5" fill="url(#g-${opt.pm||'gold'})"/><circle cx="9" cy="-9" r="5" fill="url(#g-${opt.pm||'gold'})"/></g>`}
+    if(opt.pendant==='letter'){s+=`<g transform="translate(100 ${by+22})"><circle r="13" fill="url(#g-nacre)"/><text y="6" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="18" fill="#7b1e24">${opt.letter||'E'}</text></g>`}
+    if(opt.pendant==='druse'){s+=`<g transform="translate(100 ${by+16})"><polygon points="0,-4 12,10 6,30 -6,30 -12,10" fill="url(#g-quartz)"/><polygon points="0,-4 6,12 0,30 -6,12" fill="#fff" opacity=".35"/></g>`}
+    if(opt.clover){s+=`<g transform="translate(100 ${by+20})">${[0,90,180,270].map(a=>`<circle cx="${7*Math.cos(a*Math.PI/180)}" cy="${7*Math.sin(a*Math.PI/180)}" r="7" fill="url(#g-nacre)"/>`).join('')}</g>`}
+  }
+  if(type==='bracelet'||type==='anklet'){
+    const cx=100,cy=125,rx=type==='anklet'?80:72,ry=type==='anklet'?50:46,n=type==='anklet'?40:30,r=opt.r||(type==='anklet'?4:7);
+    const pts=[];for(let i=0;i<n;i++){const t=2*Math.PI*i/n;pts.push({x:cx+rx*Math.cos(t),y:cy+ry*Math.sin(t),i,back:Math.sin(t)<0})}
+    pts.filter(p=>p.back).forEach(p=>s+=`<g opacity=".8">${bead(p.x,p.y,r*.9,pick(pat,p.i))}</g>`);
+    if(opt.double){pts.filter(p=>p.back).forEach(p=>s+=`<g opacity=".75">${bead(p.x*0.96+4,p.y+16,r*.85,pick(pat,p.i+1))}</g>`)}
+    pts.filter(p=>!p.back).forEach(p=>s+=bead(p.x,p.y,r,pick(pat,p.i)));
+    if(opt.double){pts.filter(p=>!p.back).forEach(p=>s+=bead(p.x*0.96+4,p.y+16,r*.95,pick(pat,p.i+1)))}
+    if(opt.turtle){s+=`<g transform="translate(${cx+rx-4} ${cy+8}) rotate(-20)"><ellipse rx="16" ry="19" fill="url(#g-zircon)"/>${[[-15,-10],[15,-10],[-14,12],[14,12]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="6" ry="4" fill="url(#g-zircon)"/>`).join('')}<circle cy="-22" r="6" fill="url(#g-zircon)"/></g>`}
+    if(opt.clasp){s+=`<g transform="translate(${cx-rx+2} ${cy+4})"><rect x="-8" y="-12" width="16" height="24" rx="8" fill="none" stroke="url(#g-${opt.clasp})" stroke-width="5"/></g>`}
+  }
+  if(type==='earrings'){
+    [70,130].forEach((x,k)=>{
+      s+=`<path d="M${x} 40 q0 -16 10 -16 q8 0 8 10" fill="none" stroke="url(#g-${opt.hook||'silver'})" stroke-width="2.2"/>`;
+      if(opt.hoop){s+=`<ellipse cx="${x}" cy="62" rx="13" ry="17" fill="none" stroke="url(#g-${opt.hook||'silver'})" stroke-width="5"/>`}
+      let y=opt.hoop?84:46;
+      const seq=opt.seq||pat;
+      seq.forEach((m,i)=>{const rr=i===seq.length-1?(opt.drop||16):6;y+=rr;s+=bead(x,y,rr,m);y+=rr+1});
+    });
+  }
+  if(type==='ring'){
+    s+=`<ellipse cx="100" cy="150" rx="52" ry="30" fill="none" stroke="url(#g-${opt.band||'gold'})" stroke-width="9"/>`;
+    s+=`<line x1="100" y1="122" x2="100" y2="150" stroke="#c8a35a" stroke-width="2"/>`+bead(100,96,22,pat[0])+bead(100,128,5,'zircon');
+  }
+  if(type==='strap'){
+    s+=thread('M100 20 L100 230');
+    for(let i=0;i<24;i++){s+=bead(100,24+i*8.8,i%6===5?6:4.2,pick(pat,i))}
+    s+=`<circle cx="100" cy="236" r="8" fill="none" stroke="url(#g-silver)" stroke-width="3"/>`;
+  }
+  if(type==='set'){
+    return `<svg viewBox="0 0 ${W} ${H}">`+draw('choker',pat,{r:5}).replace(/<\/?svg[^>]*>/g,'')+`<g transform="translate(40 150) scale(.55)">`+draw('earrings',pat,{seq:opt.seq,drop:opt.drop,hoop:opt.hoop}).replace(/<\/?svg[^>]*>/g,'')+`</g></svg>`;
+  }
+  if(type==='kids'){
+    return `<svg viewBox="0 0 ${W} ${H}"><g transform="translate(0 -10)">`+draw('choker',pat,{pendant:'letter',letter:'М'}).replace(/<\/?svg[^>]*>/g,'')+`</g><g transform="translate(55 125) scale(.45)">`+draw('choker',pat,{pendant:'letter',letter:'А'}).replace(/<\/?svg[^>]*>/g,'')+`</g></svg>`;
+  }
+  const top=(type==='bracelet'||type==='anklet'||type==='ring')?0:(type==='necklace'?-10:type==='strap'?0:-30);
+  return `<svg viewBox="0 ${top} ${W} ${H}" aria-hidden="true">${s}</svg>`;
+}
+
+/* ---------- catalog data (из Instagram) ---------- */
+const IG='https://www.instagram.com/';
+const P=[
+ {cat:'Чокеры',name:'Каркасный чокер',mat:'Шпинель',price:null,draw:['choker',['spinel'],{r:6}],url:'p/DhAsy04kZrI/',tag:'Новинка'},
+ {cat:'Колье',name:'Жемчужное колье с акцентом',mat:'Натуральный жемчуг, перламутр, фианиты, позолота',price:null,draw:['necklace',['pearl','pearl','pearl','gold'],{pendant:'drop',pm:'nacre'}],url:'p/DeZOEFcDMTm/',tag:'Новинка'},
+ {cat:'Чокеры',name:'Чокер с подвеской «Мишка»',mat:'Шпинель, цирконы, гематит, латунь с родием',price:null,draw:['choker',['spinel','spinel','hematite'],{pendant:'bear',pm:'silver'}],url:'p/DcivktpjAMd/'},
+ {cat:'Браслеты',name:'Браслет на ногу',mat:'Гематит, шпинель',price:null,draw:['anklet',['hematite','spinel'],{}],url:'p/DNSfxUFoI7c/'},
+ {cat:'Браслеты',name:'Браслет со смыслом',mat:'Гранат — подбор по дате рождения',price:null,draw:['bracelet',['garnet','garnet','garnet','gold'],{clasp:'gold'}],url:'p/DQySeN0DH1b/',tag:'На заказ'},
+ {cat:'Именные',name:'Семейные именные чокеры',mat:'Шпинель, перламутр, фианиты — для мамы и дочек',price:null,draw:['kids',['spinel','spinel','nacre']],url:'reel/DHpwPdqI8uv/'},
+ {cat:'Колье',name:'Колье-трансформер',mat:'Гематит, фианиты, Swarovski, съёмная подвеска',price:1480,draw:['necklace',['hematite','zircon','hematite'],{pendant:'drop',pm:'zircon'}],url:'p/DAp2naLowjN/'},
+ {cat:'Комплекты',name:'Комплект «Конго»',mat:'Гематит. Чокер 1700 ₽ и серьги 1300 ₽',price:3000,draw:['set',['hematite'],{seq:['hematite','hematite','hematite'],drop:12}],url:'p/DAnOO9bo0U6/'},
+ {cat:'Серьги',name:'Серьги-трансформер',mat:'С подвесками, можно носить по-разному',price:3180,draw:['earrings',['silver','zircon','pearl'],{hoop:true,drop:14}],url:'p/DASvKHtIryT/'},
+ {cat:'Браслеты',name:'Мужской браслет',mat:'Лазурит, шерл',price:3480,draw:['bracelet',['lapis','lapis','schorl'],{r:8}],url:'p/DAQeMploI7P/'},
+ {cat:'Серьги',name:'Серьги с клевером',mat:'Перламутр, фианиты',price:1950,draw:['earrings',['zircon','nacre'],{seq:['zircon','nacre'],drop:13}],url:'reel/C4IKJJeolc2/'},
+ {cat:'Чокеры',name:'Чокеры из шпинели',mat:'Шпинель с гранатом или цитрином, гематит',price:900,from:true,draw:['choker',['spinel','spinel','spinel','garnet'],{}],url:'reel/C3CyMkTobR7/'},
+ {cat:'Серьги',name:'Длинные жемчужные серьги',mat:'Натуральный жемчуг, фианиты, позолота',price:2200,draw:['earrings',['pearl'],{seq:['zircon','gold','pearl','gold','pearl'],hook:'gold',drop:12}],url:'reel/C2HTyqjocsk/'},
+ {cat:'Комплекты',name:'Браслет и серьги из апатита',mat:'Апатит, гематит. Браслет 1900 ₽, серьги 1250 ₽',price:3150,draw:['set',['apatite','apatite','hematite'],{seq:['hematite','apatite','apatite'],drop:11}],url:'reel/C0BbRJto4G_/'},
+ {cat:'Колье',name:'Цепь с друзой',mat:'Розовый кварц, ювелирный сплав',price:1720,draw:['necklace',['silver'],{r:3.4,pendant:'druse'}],url:'reel/C4aLH-oopSd/'},
+ {cat:'Именные',name:'Именной чокер',mat:'Перламутр, цитрин или гранат',price:3500,from:true,draw:['choker',['nacre','nacre','citrine'],{pendant:'letter',letter:'В'}],url:'reel/C6LdObmAWXH/'},
+ {cat:'Чокеры',name:'Турмалиновые чокеры',mat:'Турмалин, ювелирный сплав',price:1520,from:true,draw:['choker',['tourmaline','garnet','malachite','tourmaline','quartz'],{pendant:'cross',pm:'silver'}],url:'reel/C6ItIU-grJF/'},
+ {cat:'Браслеты',name:'«Сказочный малахит»',mat:'Малахит, фианиты',price:4300,draw:['bracelet',['malachite','malachite','zircon'],{double:true,r:6}],url:'p/CUWxOeIK1lp/'},
+ {cat:'Колье',name:'Колье-трансформер 5 в 1',mat:'Жемчуг, фианиты',price:4000,draw:['necklace',['pearl','pearl','zircon'],{big:true}],url:'p/CUKAobEK1fB/'},
+ {cat:'Другое',name:'Кольцо с подвеской',mat:'Красный коралл, фианит',price:null,draw:['ring',['coral'],{}],url:'p/DBN-rx6Imh5/'},
+ {cat:'Другое',name:'Обвес на телефон',mat:'Жемчуг Majorica, гематит',price:null,draw:['strap',['pearl','pearl','hematite','pearl','pearl','gold']],url:'p/DKL7s9SoVUv/'},
+];
+const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
+const wa=t=>'https://wa.me/79851788787?text='+encodeURIComponent(t);
+const cats=['Все','Чокеры','Колье','Браслеты','Серьги','Комплекты','Именные','Другое'];
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');
+function render(cat){
+  grid.innerHTML=P.filter(p=>cat==='Все'||p.cat===cat).map(p=>`
+  <article class="card">
+    <a class="pic" href="${IG+p.url}" target="_blank" rel="noopener" aria-label="${p.name} — фото в Instagram">${draw(...p.draw)}${p.tag?`<span class="tag">${p.tag}</span>`:''}<span class="ig">Фото в Instagram ↗</span></a>
+    <h3>${p.name}</h3>
+    <div class="mat">${p.mat}</div>
+    <div class="foot"><span class="price ${p.price?'':'req'}">${p.price?(p.from?'от ':'')+fmt(p.price):'Цена по запросу'}</span><a class="order" target="_blank" rel="noopener" href="${wa('Здравствуйте! Интересует: '+p.name)}">Заказать</a></div>
+  </article>`).join('');
+}
+filters.innerHTML=cats.map((c,i)=>`<button class="chip ${i?'':'on'}" data-c="${c}">${c}</button>`).join('');
+filters.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filters.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.c)});
+render('Все');
+
+/* categories discs */
+const CR=[['Чокеры',['choker',['spinel','spinel','garnet'],{}]],['Колье',['necklace',['pearl'],{pendant:'drop',pm:'nacre'}]],['Браслеты',['bracelet',['malachite','zircon'],{}]],['Серьги',['earrings',['pearl'],{seq:['zircon','gold','pearl'],hook:'gold',drop:14}]],['Комплекты',['set',['apatite','hematite'],{seq:['hematite','apatite'],drop:12}]],['Именные',['choker',['nacre','nacre','citrine'],{pendant:'letter',letter:'Е'}]]];
+document.getElementById('catRow').innerHTML=CR.map(([n,d])=>`<a class="cat" href="#catalog" data-c="${n}"><span class="disc">${draw(...d)}</span>${n}</a>`).join('');
+document.getElementById('catRow').addEventListener('click',e=>{const a=e.target.closest('.cat');if(!a)return;const b=filters.querySelector(`[data-c="${a.dataset.c}"]`);b&&b.click()});
+
+/* feature icons */
+const icon={pearl:`<svg viewBox="0 0 40 40">${bead(20,20,12,'pearl')}</svg>`,bracelet:`<svg viewBox="0 0 200 250"><g transform="translate(0 -5)">${draw('bracelet',['garnet','gold'],{r:12}).replace(/<\/?svg[^>]*>/g,'')}</g></svg>`,loop:`<svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.4"><path d="M28 14a10 10 0 1 0 2 9"/><path d="M29 7v7h-7"/></svg>`};
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon[el.dataset.icon]);
+
+/* stones chips */
+document.getElementById('stones').innerHTML=['pearl','spinel','garnet','malachite','quartz','lapis','tourmaline','citrine','apatite','coral','hematite'].map(k=>`<span class="stone"><i style="background:radial-gradient(circle at 35% 30%,${M[k].c[0]},${M[k].c[1]} 55%,${M[k].c[2]})"></i>${M[k].n[0].toUpperCase()+M[k].n.slice(1)}</span>`).join('');
+
+/* instagram links strip */
+const igLinks=[['Чёрный жемчуг','p/DZr2EXBDL5b/'],['Светлый и тёмный жемчуг','p/DWv6flijNs_/'],['Матовый чёрный браслет','p/DTvx3V-jAE-/'],['Тонкие чокеры','p/DJ4DI74ICdD/'],['Барочный жемчуг','p/DBAyXdBCxR7/'],['Длинные серьги на образе','reel/C1d_zoNI6GN/']];
+document.getElementById('igStrip').innerHTML=igLinks.map(([t,u])=>`<a href="${IG+u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
+
+/* ---------- reviews necklace ---------- */
+const R=[
+ {t:'С обновочкой меня! И мой любимый браслет, с которым я не расстаюсь.',w:'Виктория',it:'чёрный браслет',m:'spinel'},
+ {t:'Катя, как всегда стильно и со вкусом! Спасибо огромное за такую красоту! Мне все ваши работы безумно нравятся!',w:'Клиентка',it:'постоянная покупательница',m:'pearl'},
+ {t:'Я в этих украшениях пела. Спасибо вам.',w:'Марина',it:'колье и серьги',m:'garnet'},
+ {t:'Корона точно для Леры))) Спасибо за такую красоту!',w:'Вика',it:'браслет с агатами и цитринами',m:'citrine'},
+ {t:'Мне очень нравится, то что и хотелось)',w:'Вика',it:'украшение на заказ',m:'quartz'},
+ {t:'Мой браслет, спасибо — он шикарен.',w:'Клиентка',it:'чёрный браслет с совой',m:'hematite'},
+ {t:'Вы как в Газпроме — превращаете мечты в реальность, спасибо вам.',w:'Клиентка',it:'украшение на заказ',m:'lapis'},
+ {t:'Вау! Красота какая! Спасибо огромное!',w:'Клиентка',it:'белое колье',m:'nacre'},
+ {t:'Мне прям очень нравится) Спасибо большое.',w:'Клиентка',it:'чокер',m:'malachite'},
+ {t:'Вот всё искала-искала, и симпатичный только у вас нашла.',w:'Мария, Сочи',it:'браслет с черепахой',m:'apatite'},
+ {t:'Только сегодня наконец-то получилось забрать черепашку мою — очень красиво, и размер идеально!',w:'Мария',it:'браслет с черепахой',m:'tourmaline'},
+ {t:'Огромное спасибо Екатерине за эти чудесные браслеты. Она подарила вторую жизнь старым бусам.',w:'Клиентка',it:'переделка старых бус',m:'coral'},
+ {t:'Неописуемая красота! Впрочем, как всегда!',w:'Ирина',it:'цепь с розовым кварцем',m:'pearl'},
+];
+const nk=document.getElementById('necklace');
+(function buildNecklace(){
+  const W=1200,H=330,n=R.length,cx=W/2;
+  // catenary-like curve
+  const y=x=>60+230*Math.pow((x-cx)/(W/2),2)*-1+230; // parabola, lowest in middle
+  const X0=40,X1=W-40;
+  let path=`M${X0} ${y(X0)}`;for(let x=X0;x<=X1;x+=10)path+=` L${x} ${y(x).toFixed(1)}`;
+  let s=`<svg viewBox="0 0 ${W} ${H+60}" role="group" aria-label="Отзывы клиенток — бусины">`;
+  s+=`<path d="${path}" fill="none" stroke="#b5aa9c" stroke-width="1.2"/>`;
+  // small spacer beads along whole thread
+  for(let x=X0;x<=X1;x+=14){s+=bead(x,y(x),3.2,'silver')}
+  const step=(X1-X0-160)/(n-1);
+  R.forEach((r,i)=>{const x=X0+80+i*step,yy=y(x);
+    s+=`<g class="bead" data-i="${i}" tabindex="0" role="button" aria-label="Отзыв ${i+1}: ${r.w}"><circle class="halo" cx="${x}" cy="${yy}" r="46" fill="url(#g-halo)"/><g filter="url(#soft)">${bead(x,yy,22,r.m)}</g></g>`;
+  });
+  s+='</svg>';nk.innerHTML=s;
+})();
+const rvText=document.getElementById('rvText'),rvMeta=document.getElementById('rvMeta'),rvCount=document.getElementById('rvCount');
+let cur=0,timer;
+function show(i,user){
+  cur=(i+R.length)%R.length;const r=R[cur];
+  nk.querySelectorAll('.bead').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
+  rvText.classList.add('fade');
+  setTimeout(()=>{rvText.textContent='«'+r.t+'»';rvMeta.innerHTML=`<b>${r.w}</b> · ${r.it}`;rvCount.textContent=String(cur+1).padStart(2,'0')+' / '+String(R.length).padStart(2,'0');rvText.classList.remove('fade')},220);
+  if(user){clearInterval(timer);timer=setInterval(()=>show(cur+1),7000)}
+}
+nk.addEventListener('click',e=>{const b=e.target.closest('.bead');if(b)show(+b.dataset.i,true)});
+nk.addEventListener('keydown',e=>{const b=e.target.closest('.bead');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+b.dataset.i,true)}});
+document.getElementById('rvPrev').onclick=()=>show(cur-1,true);
+document.getElementById('rvNext').onclick=()=>show(cur+1,true);
+show(0);timer=setInterval(()=>show(cur+1),7000);
+
+/* header, menu, reveal */
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
+const mnav=document.getElementById('mnav');
+document.getElementById('burger').onclick=()=>mnav.classList.add('open');
+document.getElementById('mclose').onclick=()=>mnav.classList.remove('open');
+mnav.querySelectorAll('a').forEach(a=>a.onclick=()=>mnav.classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
